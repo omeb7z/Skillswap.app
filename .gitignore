@@ -1,0 +1,8 @@
+# Artefacts de compilation Android
+/build/
+/dist/*.idsig
+
+# Clés de signature et secrets
+*.keystore
+*.jks
+*.log
