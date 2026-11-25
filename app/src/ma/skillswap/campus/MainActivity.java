@@ -44,7 +44,7 @@ public final class MainActivity extends Activity {
      * Adresse facultative intégrée à la compilation. Laissez vide pour que
      * l'écran de premier lancement demande l'adresse HTTPS du campus.
      */
-    private static final String URL_PAR_DEFAUT = "http://skillswap.site.je/";
+    private static final String URL_PAR_DEFAUT = "https://skillswap.site.je/";
     private static final String COULEUR_FOND = "#0d0a1d";
     private static final String COULEUR_CARTE = "#191431";
     private static final String COULEUR_ACCENT = "#f2b134";

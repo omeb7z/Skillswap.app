@@ -4,28 +4,26 @@ Cette petite application Android ouvre SkillSwap Campus dans une WebView
 native, sans barre d’adresse. Elle ne duplique pas le site : elle charge la
 version PHP/PWA déployée sur votre hébergement.
 
-Dépôt : <https://github.com/omeb7z/Skillswap.app>
+Site web : <https://github.com/omeb7z/SkillSwap.web>
+Application : <https://github.com/omeb7z/Skillswap.app>
 
-## Contenu
+## Structure
 
-- `app/src/ma/skillswap/campus/MainActivity.java` : activité Android unique.
-- `app/AndroidManifest.xml` : permissions Internet, HTTPS uniquement.
-- `app/res/` : nom de l’application et icône (reprise des icônes PWA).
-- `build-apk.ps1` : construction de l’APK sans Gradle ni Android Studio.
-- `dist/SkillSwap-Campus.apk` : APK signé avec une clé de test, prêt à installer.
+| Chemin | Rôle |
+|---|---|
+| `app/src/ma/skillswap/campus/MainActivity.java` | activité Android unique et WebView |
+| `app/AndroidManifest.xml` | permissions Internet, HTTPS uniquement |
+| `app/res/` | nom de l’application et icône |
+| `build-apk.ps1` | construction de l’APK sans Gradle ni Android Studio |
+| `dist/SkillSwap-Campus.apk` | APK signé avec une clé de test, prêt à installer |
 
 ## Premier lancement
 
-L’application demande une seule fois l’adresse **HTTPS** du site, par exemple :
-
-```text
-https://votre-campus.infinityfreeapp.com/
-```
-
-Elle la mémorise ensuite et ouvre directement le campus. Pour la modifier :
-appuyez longuement sur la page du campus, puis choisissez « Changer l’adresse
-du site ». En cas de doute, vous pouvez aussi effacer les données de
-l’application dans les paramètres Android.
+L’APK fourni ouvre par défaut `https://skillswap.site.je/`. L’adresse est
+mémorisée sur l’appareil. Pour utiliser un autre campus, appuyez longuement sur
+la page du campus, puis choisissez « Changer l’adresse du site ». En cas de
+doute, vous pouvez aussi effacer les données de l’application dans les
+paramètres Android.
 
 Le site doit être accessible en HTTPS avec un certificat valide. Une adresse
 `http://` est volontairement refusée : sans HTTPS, la PWA ne peut pas être
@@ -59,16 +57,16 @@ powershell -ExecutionPolicy Bypass -File .\build-apk.ps1 -SdkRoot "C:\Android\Sd
 
 L’APK final est écrit dans `dist/SkillSwap-Campus.apk`.
 
-## Intégrer une adresse par défaut
+## Changer l’adresse par défaut
 
-Pour livrer un APK qui ne demande pas l’adresse au premier lancement, ouvrez
-`app/src/ma/skillswap/campus/MainActivity.java` et renseignez :
+Ouvrez `app/src/ma/skillswap/campus/MainActivity.java` et modifiez :
 
 ```java
-private static final String URL_PAR_DEFAUT = "https://votre-campus.infinityfreeapp.com/";
+private static final String URL_PAR_DEFAUT = "https://skillswap.site.je/";
 ```
 
-Rebâtissez ensuite l’APK. Une adresse `http://` sera toujours refusée.
+Pour demander l’adresse à l’utilisateur au premier lancement, laissez la chaîne
+vide, puis rebâtissez l’APK. Une adresse `http://` sera toujours refusée.
 
 ## Signature
 
